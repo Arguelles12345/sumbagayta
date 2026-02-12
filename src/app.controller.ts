@@ -1,5 +1,7 @@
-import { Controller, Post, Body, Get } from '@nestjs/common';
+import { Controller, Post, Body, Get, Param, Req } from '@nestjs/common';
 import { AppService } from './app.service';
+import type { HelloResponseDto } from './dto/hello.dto';
+import type { Request } from 'express';
 
 @Controller()
 export class AppController {
@@ -19,5 +21,14 @@ export class AppController {
     } else {
       return { message: 'Invalid username or password' };
     }
+  }
+
+  @Get('hello/:John')
+  getHelloName(@Param('name') name: string, @Req() req: Request): HelloResponseDto {
+    return {
+      message: `Hello, ${name}!`,
+      at: new Date().toISOString(),
+      url: `${req.protocol}://${req.get('host')}${req.originalUrl}`,
+    };
   }
 }
